@@ -156,7 +156,7 @@ const styles = {
     fontSize: "32px",
     fontWeight: "700",
     marginBottom: "40px",
-    color: "#1e88e5",
+    color: "#d62828",
     textAlign: "center",
   },
   form: {
@@ -198,19 +198,19 @@ const styles = {
   button: {
     marginTop: "10px",
     padding: "14px",
-    backgroundColor: "#1e88e5",
+    backgroundColor: "#d62828",
     border: "none",
     borderRadius: "10px",
     color: "white",
     fontWeight: "700",
     fontSize: "18px",
     cursor: "pointer",
-    boxShadow: "0 6px 15px rgba(30, 136, 229, 0.7)",
+    boxShadow: "0 6px 15px rgba(214, 40, 40, 0.7)",
     transition: "background-color 0.3s ease",
   },
   confirmation: {
     textAlign: "center",
-    color: "#1e88e5",
+    color: "#d62828",
   },
 };
 

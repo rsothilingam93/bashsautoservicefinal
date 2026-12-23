@@ -1,11 +1,12 @@
 // Home.js
 import React, { useEffect } from "react";
-import ServiceCard from "./ServiceCard";
 import ContactSection from "./ContactSection";
 import HeroBanner from "./HeroBanner";
-import Navbar from "./Navbar"; // ✅ Importing Navbar
+import { serviceList } from "./ServicesPage";
 import "./App.css";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
+const red = "#d62828";
 
 const Home = () => {
   const location = useLocation();
@@ -41,48 +42,79 @@ const Home = () => {
   }, [location.search]);
 
   return (
-    <div className="home" style={styles.app}>
-      <Navbar />
-
-      <div id="home" style={styles.header}>
-        <div style={styles.logoContainer}>
-          <h1 style={styles.logoText}>Welcome to Bash's Auto Service</h1>
+    // Navbar is rendered once by App.js, so it is not repeated here.
+    <div id="home" style={styles.page}>
+      {/* Hero */}
+      <section style={styles.hero}>
+        <div style={styles.heroText}>
+          <p style={styles.eyebrow}>Cambridge, ON</p>
+          <h1 style={styles.heroTitle}>Honest repairs.<br />Dependable cars.</h1>
+          <p style={styles.heroLead}>
+            Servicing and pre-owned vehicles from a team that takes the time to answer your questions in person.
+          </p>
+          <div style={styles.buttonRow}>
+            <Link to="/appointment" style={styles.primaryButton}>Schedule a servicing appointment</Link>
+            <Link to="/inventory" style={styles.secondaryButton}>Browse vehicles</Link>
+          </div>
         </div>
-      </div>
+        <aside style={styles.infoCard}>
+          <h3 style={styles.infoTitle}>Visit the shop</h3>
+          <InfoRow label="Hours">
+            Mon to Fri, 8am to 5pm<br />Saturday and Sunday closed
+          </InfoRow>
+          <InfoRow label="Address">317 Elgin St N, Cambridge</InfoRow>
+          <InfoRow label="Phone">
+            <a href="tel:+15196229280" style={{ color: "inherit", textDecoration: "none" }}>(519) 622-9280</a>
+          </InfoRow>
+        </aside>
+      </section>
 
-      <div id="services" style={styles.serviceCardsContainer}>
-        <ServiceCard
-          title="Schedule a Servicing Appointment"
-          icon="calendar"
-          link="/appointment"
-        />
-        <ServiceCard
-          title="Book a Test Drive"
-          icon="phone"
-          link="tel:+15196229280"
-        />
-        <ServiceCard
-          title="View our Inventory"
-          icon="car"
-          link="/inventory"
-        />
-      </div>
+      {/* Trust strip */}
+      <section style={styles.trust}>
+        <Stat number="150+" label="pre-owned vehicles" />
+        <Stat number="On site" label="technicians answer your questions" />
+        <Stat number="Mon to Fri" label="8am to 5pm" />
+      </section>
 
-      <div style={styles.welcomeSection}>
-        <h2 style={styles.sectionTitle}>Welcome to Bash's Auto Service</h2>
-        <p style={styles.welcomeText}>
-          We have been in the business of providing customers with over 150 high quality pre-owned vehicles in Cambridge, ON.
-        </p>
-        <p style={styles.welcomeText}>
-          Our highly trained technicians are on-site to help share, as well as answer, any questions.
-        </p>
-      </div>
+      {/* Services */}
+      <section id="services" style={styles.section}>
+        <div style={styles.sectionHeader}>
+          <p style={styles.eyebrow}>Services</p>
+          <h2 style={styles.sectionTitle}>Servicing you can count on</h2>
+        </div>
+        <div style={styles.servicesGrid}>
+          {serviceList.map((service) => (
+            <div key={service.title} style={styles.card}>
+              <h3 style={styles.cardTitle}>{service.title}</h3>
+              <p style={styles.cardText}>{service.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <HeroBanner />
+      {/* Inventory: photo carousel (HeroBanner) and text */}
+      <section id="inventory" style={styles.inventory}>
+        <HeroBanner />
+        <div style={styles.inventoryText}>
+          <p style={styles.eyebrow}>Pre-owned</p>
+          <h2 style={styles.sectionTitle}>Find your next vehicle</h2>
+          <p style={styles.bodyText}>
+            Browse our current pre-owned vehicles, with photos and details for each one.
+          </p>
+          <div style={styles.buttonRow}>
+            <Link to="/inventory" style={styles.primaryButton}>View inventory</Link>
+            <a href="tel:+15196229280" style={styles.secondaryButton}>Book a test drive</a>
+          </div>
+        </div>
+      </section>
 
-      <div style={styles.testimonialSection}>
-        <h2 style={styles.testimonialTitle}>Customer Testimonials</h2>
-        <div style={styles.testimonialsContainer}>
+      {/* Reviews */}
+      <section id="reviews" style={styles.section}>
+        <div style={styles.sectionHeader}>
+          <p style={styles.eyebrow}>Reviews</p>
+          <h2 style={styles.sectionTitle}>What customers say</h2>
+        </div>
+        <div style={styles.reviewGrid}>
           <TestimonialCard
             text="I have taken all my vehicles to Bash's auto for many years..."
             author="Mark TenEycke"
@@ -96,135 +128,269 @@ const Home = () => {
             author="Sandy Pereira"
           />
         </div>
-      </div>
+      </section>
 
-      <div id="contact" style={styles.contactSection}>
-        <ContactSection />
-      </div>
+      {/* Visit: ContactSection holds the map and contact details */}
+      <ContactSection />
+
+      <footer style={styles.footer}>
+        <span>Bash's Auto Service, Cambridge, ON</span>
+        <span>Mon to Fri, 8am to 5pm</span>
+      </footer>
     </div>
   );
 };
 
-const TestimonialCard = ({ text, author }) => (
-  <div style={styles.testimonialCard}>
-    <p style={styles.testimonialText}>{`"${text}"`}</p>
-    <p style={styles.testimonialAuthor}>- {author}</p>
+const InfoRow = ({ label, children }) => (
+  <div style={styles.infoRow}>
+    <span style={styles.infoLabel}>{label}</span>
+    <span style={styles.infoValue}>{children}</span>
   </div>
+);
+
+const Stat = ({ number, label }) => (
+  <div style={{ textAlign: "center" }}>
+    <div style={styles.statNumber}>{number}</div>
+    <div style={styles.statLabel}>{label}</div>
+  </div>
+);
+
+const TestimonialCard = ({ text, author }) => (
+  <figure style={styles.reviewCard}>
+    <blockquote style={styles.reviewText}>{`"${text}"`}</blockquote>
+    <figcaption style={styles.reviewAuthor}>{author}</figcaption>
+  </figure>
 );
 
 // Styles
 const styles = {
-  app: {
-    fontFamily: "'Roboto', sans-serif",
-    backgroundColor: "#121212",
-    color: "#fff",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    padding: "20px",
+  page: {
+    fontFamily: "Inter, system-ui, sans-serif",
+    background: "#0d0d0f",
+    color: "#f4f4f5",
     minHeight: "100vh",
-    justifyContent: "flex-start",
   },
-  header: {
-    textAlign: "center",
-    marginTop: "100px",
-    marginBottom: "50px",
-    padding: "1px",
-    width: "100%",
-    position: "relative",
-  },
-  logoContainer: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "column",
-  },
-  logoText: {
-    fontSize: "45px",
-    fontWeight: "bold",
-    letterSpacing: "1px",
-    color: "#1e88e5",
-    marginTop: "10px",
-    zIndex: 5,
-  },
-  serviceCardsContainer: {
-    display: "flex",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    width: "100%",
-    maxWidth: "1000px",
-    gap: "30px",
-    padding: "20px",
-    boxSizing: "border-box",
-  },
-  welcomeSection: {
-    backgroundColor: "#1e1e1e",
-    padding: "40px 20px",
-    marginTop: "40px",
-    marginBottom: "60px",
-    borderRadius: "16px",
-    boxShadow: "0 4px 15px rgba(0,0,0,0.3)",
-    maxWidth: "1000px",
-    width: "100%",
-    textAlign: "left",
+  eyebrow: {
+    margin: 0,
+    color: red,
+    fontWeight: 600,
+    fontSize: "14px",
+    letterSpacing: "0.16em",
+    textTransform: "uppercase",
   },
   sectionTitle: {
-    fontSize: "28px",
-    color: "#fff",
-    marginBottom: "20px",
+    margin: 0,
+    fontFamily: "'Barlow Condensed', sans-serif",
+    fontWeight: 700,
+    fontSize: "52px",
+    lineHeight: 1.05,
+    textTransform: "uppercase",
   },
-  welcomeText: {
-    fontSize: "18px",
-    color: "#ddd",
-    lineHeight: "1.6",
-    marginBottom: "20px",
+  bodyText: {
+    margin: 0,
+    color: "#a1a1aa",
+    fontSize: "17px",
+    lineHeight: 1.6,
   },
-  testimonialSection: {
-    width: "100%",
-    backgroundColor: "#222",
-    padding: "40px 20px",
-    marginTop: "50px",
-    borderRadius: "10px",
-    boxShadow: "0 4px 10px rgba(0, 0, 0, 0.3)",
-    textAlign: "center",
-  },
-  testimonialTitle: {
-    fontSize: "32px",
-    fontWeight: "bold",
-    color: "#fff",
-    marginBottom: "30px",
-  },
-  testimonialsContainer: {
+  buttonRow: {
     display: "flex",
-    justifyContent: "center",
-    gap: "30px",
+    gap: "14px",
     flexWrap: "wrap",
+    marginTop: "8px",
   },
-  testimonialCard: {
-    backgroundColor: "#333",
-    color: "#ddd",
-    padding: "20px",
-    borderRadius: "10px",
-    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.3)",
-    width: "280px",
-    maxWidth: "100%",
-  },
-  testimonialText: {
+  primaryButton: {
+    background: red,
+    color: "#fff",
+    padding: "16px 26px",
+    borderRadius: "6px",
+    fontWeight: 600,
     fontSize: "16px",
-    marginBottom: "15px",
-    fontStyle: "italic",
+    textDecoration: "none",
   },
-  testimonialAuthor: {
-    fontSize: "14px",
-    fontWeight: "bold",
+  secondaryButton: {
+    border: "1px solid #3f3f46",
+    color: "#f4f4f5",
+    padding: "16px 26px",
+    borderRadius: "6px",
+    fontWeight: 600,
+    fontSize: "16px",
+    textDecoration: "none",
   },
-  contactSection: {
-    marginTop: "50px",
-    width: "100%",
-    backgroundColor: "transparent",
-    padding: "20px",
+  hero: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "48px",
+    padding: "130px 64px 96px",
+    borderBottom: "1px solid #26262b",
     boxSizing: "border-box",
+  },
+  heroText: {
+    maxWidth: "620px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
+  },
+  heroTitle: {
+    margin: 0,
+    fontFamily: "'Barlow Condensed', sans-serif",
+    fontWeight: 800,
+    fontSize: "84px",
+    lineHeight: 0.95,
+    textTransform: "uppercase",
+  },
+  heroLead: {
+    margin: 0,
+    fontSize: "19px",
+    lineHeight: 1.6,
+    color: "#a1a1aa",
+  },
+  infoCard: {
+    width: "340px",
+    maxWidth: "100%",
+    boxSizing: "border-box",
+    background: "#18181b",
+    border: "1px solid #26262b",
+    borderTop: `3px solid ${red}`,
+    borderRadius: "8px",
+    padding: "28px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+  },
+  infoTitle: {
+    margin: 0,
+    fontFamily: "'Barlow Condensed', sans-serif",
+    fontWeight: 700,
+    fontSize: "22px",
+    textTransform: "uppercase",
+  },
+  infoRow: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+  },
+  infoLabel: {
+    fontSize: "13px",
+    color: "#a1a1aa",
+  },
+  infoValue: {
+    fontSize: "16px",
+    fontWeight: 600,
+    lineHeight: 1.5,
+  },
+  trust: {
+    display: "flex",
+    justifyContent: "space-around",
+    flexWrap: "wrap",
+    gap: "24px",
+    padding: "36px 64px",
+    background: "#131316",
+    borderBottom: "1px solid #26262b",
+    boxSizing: "border-box",
+  },
+  statNumber: {
+    fontFamily: "'Barlow Condensed', sans-serif",
+    fontWeight: 700,
+    fontSize: "44px",
+  },
+  statLabel: {
+    color: "#a1a1aa",
+    fontSize: "14px",
+  },
+  section: {
+    padding: "88px 64px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "40px",
+    boxSizing: "border-box",
+  },
+  sectionHeader: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+  },
+  servicesGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    gap: "20px",
+  },
+  card: {
+    background: "#18181b",
+    border: "1px solid #26262b",
+    borderRadius: "8px",
+    padding: "28px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+  },
+  cardTitle: {
+    margin: 0,
+    fontFamily: "'Barlow Condensed', sans-serif",
+    fontWeight: 600,
+    fontSize: "26px",
+    textTransform: "uppercase",
+  },
+  cardText: {
+    margin: 0,
+    color: "#a1a1aa",
+    fontSize: "15px",
+    lineHeight: 1.55,
+  },
+  inventory: {
+    padding: "88px 64px",
+    background: "#131316",
+    borderTop: "1px solid #26262b",
+    borderBottom: "1px solid #26262b",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "48px",
+    boxSizing: "border-box",
+  },
+  inventoryText: {
+    maxWidth: "460px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+  },
+  reviewGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: "20px",
+  },
+  reviewCard: {
+    margin: 0,
+    background: "#18181b",
+    border: "1px solid #26262b",
+    borderRadius: "8px",
+    padding: "28px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+  },
+  reviewText: {
+    margin: 0,
+    fontSize: "17px",
+    lineHeight: 1.6,
+    color: "#e4e4e7",
+  },
+  reviewAuthor: {
+    color: "#a1a1aa",
+    fontSize: "14px",
+    fontWeight: 600,
+  },
+  footer: {
+    display: "flex",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "12px",
+    padding: "28px 64px",
+    borderTop: "1px solid #26262b",
+    color: "#71717a",
+    fontSize: "13px",
   },
 };
 

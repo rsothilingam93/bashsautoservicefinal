@@ -22,61 +22,94 @@ const Navbar = () => {
 
   const styles = {
     navbar: {
-      backgroundColor: "rgba(0, 0, 0, 0.6)",
-      backdropFilter: "blur(10px)",
+      backgroundColor: "#0d0d0f",
       width: "100%",
-      padding: "12px 0",
+      boxSizing: "border-box",
+      padding: "18px 64px",
       position: "fixed",
       top: 0,
       left: 0,
       zIndex: 10,
-      borderBottom: "1px solid rgba(255,255,255,0.05)",
+      borderBottom: "1px solid #26262b",
+      fontFamily: "Inter, system-ui, sans-serif",
     },
     navContent: {
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      maxWidth: "1200px",
-      margin: "0 auto",
-      padding: "0 30px",
+      flexWrap: "wrap",
+      gap: "16px",
     },
-    navLogo: {
-      width: "36px",
-      height: "36px",
-      borderRadius: "8px",
-      boxShadow: "0 2px 5px rgba(0,0,0,0.3)",
+    brand: {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      textDecoration: "none",
+      color: "#f4f4f5",
+    },
+    brandText: {
+      fontFamily: "'Barlow Condensed', sans-serif",
+      fontWeight: 800,
+      fontSize: "24px",
+      letterSpacing: "0.04em",
+      textTransform: "uppercase",
     },
     navLinks: {
       listStyle: "none",
       display: "flex",
-      gap: "24px",
+      gap: "28px",
       margin: 0,
       padding: 0,
+      fontSize: "15px",
+      color: "#d4d4d8",
     },
     navItem: {
       fontWeight: 500,
+    },
+    actions: {
+      display: "flex",
+      alignItems: "center",
+      gap: "16px",
+    },
+    phone: {
+      color: "#f4f4f5",
+      textDecoration: "none",
+      fontWeight: 600,
+      fontSize: "15px",
+    },
+    bookButton: {
+      background: "#d62828",
+      color: "#fff",
+      padding: "12px 20px",
+      borderRadius: "6px",
+      fontWeight: 600,
+      fontSize: "15px",
+      textDecoration: "none",
     },
   };
 
   return (
     <nav style={styles.navbar}>
       <div style={styles.navContent}>
-        <img
-          src="https://cdn-icons-png.flaticon.com/512/1995/1995470.png"
-          alt="Logo"
-          style={styles.navLogo}
-        />
+        <Link to="/" style={styles.brand}>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d62828" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />
+          </svg>
+          <span style={styles.brandText}>Bash's Auto Service</span>
+        </Link>
         <ul style={styles.navLinks}>
-          <li style={styles.navItem}><Link to="/" className="nav-link">Home</Link></li>
           <li style={styles.navItem}><Link to="/ServicesPage" className="nav-link">Services</Link></li>
+          <li style={styles.navItem}><Link to="/inventory" className="nav-link">Inventory</Link></li>
           <li style={styles.navItem}>
-            {/* Use a button or a tag with onClick for custom behavior */}
             <a href="#contact" className="nav-link" onClick={handleContactClick}>
-              Contact
+              Visit
             </a>
           </li>
-          <li style={styles.navItem}><Link to="/Inventory" className="nav-link">Inventory</Link></li>
         </ul>
+        <div style={styles.actions}>
+          <a href="tel:+15196229280" style={styles.phone}>(519) 622-9280</a>
+          <Link to="/appointment" style={styles.bookButton}>Book service</Link>
+        </div>
       </div>
     </nav>
   );

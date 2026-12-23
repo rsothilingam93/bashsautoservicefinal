@@ -1,7 +1,7 @@
 import React from "react";
 import Navbar from "./Navbar.js"; 
 
-const serviceList = [
+export const serviceList = [
   {
     title: "Safety Check",
     description: "A safety standards certificate confirms that your vehicle meets the minimum safety standards on the date the certificate was issued. You can’t put a licence plate on a vehicle without one."
@@ -64,7 +64,7 @@ const styles = {
     fontSize: "36px",
     fontWeight: "bold",
     marginBottom: "40px",
-    color: "#1e88e5",
+    color: "#d62828",
     textAlign: "center"
   },
   serviceCard: {

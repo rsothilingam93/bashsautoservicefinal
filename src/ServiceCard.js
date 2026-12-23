@@ -33,7 +33,7 @@ function ServiceCard({ title, icon, link }) {
 
   const iconStyle = {
     fontSize: "24px",
-    color: "#1e88e5",
+    color: "#d62828",
     backgroundColor: "rgba(255, 255, 255, 0.1)",
     padding: "10px",
     borderRadius: "50%",

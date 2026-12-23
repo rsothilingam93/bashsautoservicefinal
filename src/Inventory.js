@@ -96,7 +96,7 @@ const styles = {
   title: {
     fontSize: "36px",
     fontWeight: "bold",
-    color: "#1e88e5",
+    color: "#d62828",
     textAlign: "center",
     marginBottom: "10px",
   },

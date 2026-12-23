@@ -26,7 +26,13 @@ const HeroBanner = () => {
   }, []);
 
   if (images.length === 0) {
-    return <p style={{ color: "white" }}>Loading vehicles...</p>;
+    return (
+      <div style={styles.wrapper}>
+        <div style={styles.frame}>
+          <p style={styles.loading}>Loading vehicles...</p>
+        </div>
+      </div>
+    );
   }
 
   const total = images.length;
@@ -43,87 +49,78 @@ const HeroBanner = () => {
 
   return (
     <div style={styles.wrapper}>
-      <h2 style={styles.title}>Find Your Next Vehicle</h2>
-      <p style={styles.subtitle}>{total} vehicles available</p>
-
-      <div style={styles.cardWrapper}>
-        <button onClick={prevImage} style={styles.arrow}>
+      <div style={styles.frame}>
+        <img
+          src={currentImage}
+          alt={`Vehicle ${currentIndex + 1}`}
+          style={styles.image}
+        />
+        <button onClick={prevImage} style={{ ...styles.arrow, left: "12px" }} aria-label="Previous vehicle">
           ◀
         </button>
-
-        <div style={styles.card}>
-          <img
-            src={currentImage}
-            alt={`Vehicle ${currentIndex + 1}`}
-            style={styles.image}
-          />
-        </div>
-
-        <button onClick={nextImage} style={styles.arrow}>
+        <button onClick={nextImage} style={{ ...styles.arrow, right: "12px" }} aria-label="Next vehicle">
           ▶
         </button>
       </div>
-
-      <p style={styles.footerText}>Check out our inventory for more</p>
+      <p style={styles.caption}>{total} vehicles available</p>
     </div>
   );
 };
 
 const styles = {
   wrapper: {
-    width: "100vw",
-    margin: 0,
-    padding: "60px 0",
-    backgroundColor: "#1a1a1a",
-    color: "#ffffff",
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
+    gap: "12px",
+    width: "560px",
+    maxWidth: "100%",
+    boxSizing: "border-box",
   },
-
-  title: {
-    fontSize: "2.5rem",
-    marginBottom: "10px",
-    color: "#ffffff",
-  },
-  subtitle: {
-    fontSize: "1.2rem",
-    color: "#cccccc",
-    marginBottom: "40px",
-  },
-  cardWrapper: {
+  frame: {
+    position: "relative",
+    width: "100%",
+    height: "360px",
+    boxSizing: "border-box",
+    borderRadius: "8px",
+    overflow: "hidden",
+    background: "#1f1f23",
+    border: "1px solid #26262b",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: "20px",
-  },
-  card: {
-    width: "320px",
-    backgroundColor: "#2a2a2a",
-    borderRadius: "12px",
-    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.4)",
-    overflow: "hidden",
-    transition: "transform 0.3s ease-in-out",
   },
   image: {
     width: "100%",
-    height: "200px",
+    height: "100%",
     objectFit: "cover",
+    display: "block",
+  },
+  loading: {
+    color: "#a1a1aa",
+    fontSize: "14px",
   },
   arrow: {
-    fontSize: "2rem",
-    background: "none",
-    border: "none",
-    cursor: "pointer",
+    position: "absolute",
+    top: "50%",
+    transform: "translateY(-50%)",
+    background: "rgba(0, 0, 0, 0.6)",
     color: "#ffffff",
-    padding: "10px",
-    transition: "color 0.2s",
+    border: "none",
+    borderRadius: "50%",
+    width: "40px",
+    height: "40px",
+    cursor: "pointer",
+    fontSize: "16px",
+    padding: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
-  footerText: {
-    marginTop: "30px",
-    fontSize: "1.1rem",
-    color: "#bbbbbb",
-    fontStyle: "italic",
+  caption: {
+    margin: 0,
+    color: "#a1a1aa",
+    fontSize: "14px",
+    textAlign: "center",
   },
 };
 
