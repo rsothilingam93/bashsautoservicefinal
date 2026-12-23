@@ -25,7 +25,7 @@ const Navbar = () => {
       backgroundColor: "#0d0d0f",
       width: "100%",
       boxSizing: "border-box",
-      padding: "18px 64px",
+      padding: "18px clamp(20px, 5vw, 64px)",
       position: "fixed",
       top: 0,
       left: 0,

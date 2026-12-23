@@ -52,7 +52,7 @@ const ContactSection = () => {
 
 const styles = {
   container: {
-    padding: "88px 64px",
+    padding: "88px clamp(20px, 5vw, 64px)",
     background: "#131316",
     borderTop: "1px solid #26262b",
     display: "flex",
@@ -82,7 +82,7 @@ const styles = {
     margin: 0,
     fontFamily: "'Barlow Condensed', sans-serif",
     fontWeight: 700,
-    fontSize: "52px",
+    fontSize: "clamp(34px, 7vw, 52px)",
     lineHeight: 1.05,
     textTransform: "uppercase",
   },
